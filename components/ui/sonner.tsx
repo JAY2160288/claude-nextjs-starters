@@ -4,12 +4,20 @@ import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
+const VALID_THEMES = ["light", "dark", "system"] as const
+type ValidTheme = (typeof VALID_THEMES)[number]
+
+function isValidTheme(t: string): t is ValidTheme {
+  return (VALID_THEMES as readonly string[]).includes(t)
+}
+
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
+  const resolvedTheme: ValidTheme = isValidTheme(theme) ? theme : "system"
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={resolvedTheme}
       className="toaster group"
       icons={{
         success: (
