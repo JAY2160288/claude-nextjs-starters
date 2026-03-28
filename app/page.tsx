@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { siteConfig } from "@/lib/config"
 import {
   Zap,
   Shield,
@@ -115,7 +116,7 @@ export default function HomePage() {
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <a
-                  href="https://github.com"
+                  href={siteConfig.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -292,7 +293,7 @@ export default function HomePage() {
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <a
-                  href="https://github.com"
+                  href={siteConfig.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

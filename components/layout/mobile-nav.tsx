@@ -2,7 +2,10 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { navLinks } from "@/lib/nav"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -12,13 +15,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 
-const navLinks = [
-  { href: "/", label: "홈" },
-  { href: "/about", label: "소개" },
-]
-
 export function MobileNav() {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -37,7 +36,11 @@ export function MobileNav() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={cn(
+                "text-lg font-medium transition-colors hover:text-foreground",
+                pathname === link.href ? "text-foreground" : "text-foreground/80"
+              )}
             >
               {link.label}
             </Link>

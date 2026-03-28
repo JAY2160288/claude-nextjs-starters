@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/lib/config"
 import Link from "next/link"
 import { ArrowLeft, ExternalLink, Package, Layers, Zap } from "lucide-react"
 import { Container } from "@/components/layout/container"
@@ -135,7 +136,7 @@ export default function AboutPage() {
         {/* CTA */}
         <div className="flex flex-wrap gap-3">
           <Button asChild>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">
               <ExternalLink className="size-4" />
               GitHub에서 보기
             </a>

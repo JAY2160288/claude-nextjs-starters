@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Container } from "@/components/layout/container"
 import { Separator } from "@/components/ui/separator"
+import { CurrentYear } from "@/components/layout/current-year"
 
 export function Footer() {
   return (
@@ -42,7 +43,7 @@ export function Footer() {
         <Separator />
 
         <div className="py-6 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} NextStarter. MIT License.
+          © <CurrentYear /> NextStarter. MIT License.
         </div>
       </Container>
     </footer>
