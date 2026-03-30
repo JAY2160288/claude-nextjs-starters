@@ -18,6 +18,7 @@ allowed-tools:
 
 ```
 /commit
+
 ```
 
 ## 프로세스
